@@ -42,6 +42,11 @@ const mainNavItems: NavItem[] = [
         icon: Users,
     },
     {
+        title: 'Structure',
+        href: '/dashboard/structures',
+        icon: FolderGit2,
+    },
+    {
         title: 'Events',
         href: '/dashboard/events',
         icon: CalendarDays,

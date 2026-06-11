@@ -16,7 +16,7 @@ class OrganizationMemberController extends Controller
     public function index(): Response
     {
         return Inertia::render('admin/members/index', [
-            'members' => OrganizationMember::with('division')->orderBy('period', 'desc')->orderBy('sort_order')->get(),
+            'members' => OrganizationMember::with('division')->orderBy('name')->get(),
             'divisions' => Division::orderBy('sort_order')->get(),
         ]);
     }
@@ -32,16 +32,15 @@ class OrganizationMemberController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'position' => 'required|string|max:255',
             'division_id' => 'nullable|exists:divisions,id',
+            'batch' => 'nullable|string|max:255',
             'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'period' => 'required|string|max:20',
-            'sort_order' => 'required|integer|min:0',
-            'is_active' => 'boolean',
+            'is_visible' => 'boolean',
             'phone' => 'nullable|string|max:255',
             'email' => 'nullable|email|max:255',
-            'instagram_url' => 'nullable|url|max:255',
-            'linkedin_url' => 'nullable|url|max:255',
+            'instagram_url' => 'nullable|string|max:255',
+            'linkedin_url' => 'nullable|string|max:255',
+            'status' => 'required|string|max:50',
         ]);
 
         if ($request->hasFile('photo')) {
@@ -66,16 +65,16 @@ class OrganizationMemberController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'position' => 'required|string|max:255',
             'division_id' => 'nullable|exists:divisions,id',
+            'batch' => 'nullable|string|max:255',
             'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'period' => 'required|string|max:20',
-            'sort_order' => 'required|integer|min:0',
-            'is_active' => 'boolean',
+            'is_visible' => 'boolean',
             'phone' => 'nullable|string|max:255',
             'email' => 'nullable|email|max:255',
-            'instagram_url' => 'nullable|url|max:255',
-            'linkedin_url' => 'nullable|url|max:255',
+            'instagram_url' => 'nullable|string|max:255',
+            'linkedin_url' => 'nullable|string|max:255',
+            'status' => 'required|string|max:50',
+            'remove_photo' => 'nullable|boolean',
         ]);
 
         if ($request->hasFile('photo')) {
@@ -83,6 +82,11 @@ class OrganizationMemberController extends Controller
                 Storage::disk('public')->delete($member->photo);
             }
             $validated['photo'] = $request->file('photo')->store('members', 'public');
+        } elseif ($request->boolean('remove_photo')) {
+            if ($member->photo) {
+                Storage::disk('public')->delete($member->photo);
+            }
+            $validated['photo'] = null;
         }
 
         $member->update($validated);

@@ -10,20 +10,19 @@ class OrganizationMember extends Model
 {
     protected $fillable = [
         'name',
-        'position',
         'division_id',
+        'batch',
         'photo',
-        'period',
-        'sort_order',
-        'is_active',
+        'is_visible',
         'phone',
         'email',
         'instagram_url',
         'linkedin_url',
+        'status',
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
+        'is_visible' => 'boolean',
     ];
 
     public function division(): BelongsTo
@@ -33,11 +32,13 @@ class OrganizationMember extends Model
 
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('is_active', true);
+        return $query->where('is_visible', true);
     }
 
-    public function scopeForPeriod(Builder $query, string $period): Builder
+    public function structures()
     {
-        return $query->where('period', $period);
+        return $this->hasMany(OrganizationStructure::class);
     }
+
+
 }

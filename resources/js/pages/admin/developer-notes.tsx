@@ -1,10 +1,31 @@
-import { Head } from '@inertiajs/react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { BookOpen } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Head, router } from '@inertiajs/react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { BookOpen, Check } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 
 export default function DeveloperNotes() {
+    const [hasRead, setHasRead] = useState(false);
+
+    useEffect(() => {
+        const status = localStorage.getItem('hasReadDevNotes');
+        if (status === 'true') {
+            setHasRead(true);
+        }
+    }, []);
+
+    const handleCheck = (checked: boolean) => {
+        setHasRead(checked);
+        if (checked) {
+            localStorage.setItem('hasReadDevNotes', 'true');
+        } else {
+            localStorage.removeItem('hasReadDevNotes');
+        }
+    };
+
     return (
-        <div className="flex flex-col gap-4 p-4 max-w-4xl mx-auto w-full">
+        <div className="flex flex-col gap-4 p-4">
             <Head title="Developer Notes" />
             
             <div className="flex items-center gap-4 mb-2">
@@ -20,33 +41,36 @@ export default function DeveloperNotes() {
             </div>
             <Card className="border-t-4 border-t-primary">
                 <CardHeader>
-                    <CardTitle>CATATAN PENTING DIBACA INI BUAT BPH YG MEGANG INI WEBSITE</CardTitle>
-                    <CardDescription>BACA YANG BENER</CardDescription>
+                    <CardTitle>CATATAN PENTING UNTUK STARTUP & SECURITY</CardTitle>
+                    <CardDescription>BPH BACA YANG BENER PENTING INI</CardDescription>
                 </CardHeader>
 
                 <CardContent className="prose prose-sm dark:prose-invert max-w-none">
-                   <h3>Panduan Startup</h3>
+                   
                     <div className="mb-2" />
                     <ul>
                         <li>Pertama kali lu orang run ini aplikasi itu authenticationnya masih bawaan. 
                             Jadi email dan password defaultnya itu admin@mahupa.com dan password. <strong>INI JANGAN LUPA
                             LU ORANG GANTI PASSWORDNYA SETELAH LOGIN PERTAMA KALI.</strong>
                         </li>
-
-                        <div className="mb-2" />
-                        
                         <li>Cara ganti passwordnya itu di sidebar lu buka profil adminnya trus ada submenu security. Ganti passwordnya disitu.</li>
-                        <strong>TWO FACTOR AUTHENTICATION SAMA PASSKEY GAUSAH DI OTAK-ATIK ITU GAADA DUIT MAU JALANIN FITURNYA, ITU BUAT
+                        <hr className="my-6" />
+
+                        <strong>TWO FACTOR AUTHENTICATION SAMA PASSKEY GAUSAH DI OTAK-ATIK ITU HARUS MINTA API KEY NYA GOOGLE JADI GA JALAN ITU FITUR, ITU BUAT
                                 KALO MISALNYA ADA DEVELOPER BERIKUTNYA MAU JALANIN ITU FITUR BISA, CMN BUAT SKRG GAUSAH DIOTAK-ATIK.
                         </strong>
+                        <hr className="my-6" />
 
                         <div className="mb-2" />
-                        <li>Authentication yang udah lu ganti itu jangan lupa pls soalnya gabisa di recover, jadi ribet bgt kalo lu lupa.</li>
+                        <strong>Authentication Information (Email & Password) yang udah lu ganti itu jangan lupa pls soalnya gabisa di recover, jadi ribet bgt kalo lu lupa.</strong>
+                        <hr className="my-6" />
+
                         <div className="mb-2" />
-                        <li>Akun admin cuman ada 1 dan orang ga bisa bikin sendiri, jadi kalau mau nambahin user itu harus admin yang nambahin.
-                            Ada menu namanya Pengguna CMS, disitu lu buat user baru pake email password suka suka. Email nya juga ga nyambung sama email beneran.
-                            Jadi itu istilahnya cmn kayak username buat login doang, ga musti email beneran.
+                        <li>Pembuatan akun CMS itu gak bisa register sendiri, jadi emang kalau mau buat akun baru itu harus dibuat oleh Admin yang udah ada.
+                            Buatnya itu ada di menu Pengguna CMS di sidebar. <strong>TOLONG JANGAN ASAL DELETE DELETE USER COBA DIPIKIR LU BAIK-BAIK SEBELUM DELETE USER. </strong>
+                            Email dari user itu ga harus email beneran, jadi lu mau asal juga bisa asal formatnya ada @ dan .com gitu.
                         </li>
+
                         <hr className="my-6" />
                         <li><strong></strong></li>
         
@@ -91,7 +115,29 @@ export default function DeveloperNotes() {
                     </ul>
 
                     <div className="mt-8 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-700/50 rounded-lg text-yellow-800 dark:text-yellow-200 text-sm">
-                        <strong>Catatan Hardcode:</strong> Halaman ini bersifat statis. Jika Anda ingin menambah atau mengubah isi dari halaman catatan ini, Anda perlu mengedit file `resources/js/pages/admin/developer-notes.tsx` secara langsung melalui *source code*.
+                        <strong>Catatan Hardcode:</strong> Halaman ini bersifat statis.
+                    </div>
+                </CardContent>
+            </Card>
+
+            <Card className={hasRead ? "border-green-500 bg-green-50 dark:bg-green-900/20" : "border-amber-500 bg-amber-50 dark:bg-amber-900/20"}>
+                <CardContent className="p-6 flex items-start gap-4">
+                    <Checkbox 
+                        id="read-notes" 
+                        checked={hasRead}
+                        onCheckedChange={handleCheck}
+                        className="mt-1"
+                    />
+                    <div className="grid gap-1.5 leading-none">
+                        <Label 
+                            htmlFor="read-notes" 
+                            className="text-base font-semibold cursor-pointer"
+                        >
+                            Saya telah membaca dan memahami seluruh Catatan Pengembang ini.
+                        </Label>
+                        <p className="text-sm text-muted-foreground">
+                            Dengan mencentang kotak ini, kotak peringatan (banner) Developer Notes di halaman Dasbor akan dihilangkan.
+                        </p>
                     </div>
                 </CardContent>
             </Card>

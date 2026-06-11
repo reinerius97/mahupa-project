@@ -24,6 +24,15 @@ class SiteSettingController extends Controller
         $allSettings = $request->except(['_method', '_token']);
 
         foreach ($allSettings as $key => $value) {
+            if ($key === 'remove_hero_image' && $value) {
+                $setting = SiteSetting::where('key', 'hero_image')->first();
+                if ($setting && $setting->value) {
+                    Storage::disk('public')->delete($setting->value);
+                    SiteSetting::set('hero_image', null, 'image');
+                }
+                continue;
+            }
+
             if ($request->hasFile($key)) {
                 $setting = SiteSetting::where('key', $key)->first();
                 if ($setting && $setting->value) {

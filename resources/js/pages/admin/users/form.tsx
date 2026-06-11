@@ -15,6 +15,7 @@ export default function UserForm({ user }: Props) {
     const { data, setData, post, put, processing, errors } = useForm({
         name: user?.name ?? '',
         email: user?.email ?? '',
+        current_password: '',
         password: '',
         password_confirmation: '',
     });
@@ -30,7 +31,7 @@ export default function UserForm({ user }: Props) {
     };
 
     return (
-        <div className="flex flex-col gap-4 p-4 max-w-2xl mx-auto w-full">
+        <div className="flex flex-col gap-4 p-4">
             <Head title={user ? `Edit Pengguna: ${user.name}` : "Tambah Pengguna"} />
             
             <div className="flex items-center gap-4">
@@ -80,6 +81,21 @@ export default function UserForm({ user }: Props) {
                         </div>
 
                         <div className="space-y-4 pt-4 border-t border-border">
+                            {user && (
+                                <div className="space-y-2 mb-4">
+                                    <Label htmlFor="current_password">Password Lama {data.password.length > 0 ? '*' : '(Opsional)'}</Label>
+                                    <Input
+                                        id="current_password"
+                                        type="password"
+                                        value={data.current_password}
+                                        onChange={(e) => setData('current_password', e.target.value)}
+                                        required={data.password.length > 0}
+                                    />
+                                    {data.password.length > 0 && <p className="text-xs text-muted-foreground">Diperlukan untuk mengganti password.</p>}
+                                    {errors.current_password && <p className="text-sm text-destructive">{errors.current_password}</p>}
+                                </div>
+                            )}
+
                             <div className="space-y-2">
                                 <Label htmlFor="password">
                                     {user ? 'Password Baru (Opsional)' : 'Password *'}

@@ -16,7 +16,7 @@ export default function MemberDetail({ member, settings }: Props) {
             
             <Navbar settings={settings} />
             
-            <main className="flex flex-col items-center w-full px-6 lg:px-8 flex-grow pt-6 pb-20">
+            <main className="flex flex-col items-center w-full px-6 lg:px-8 flex-grow pb-20">
                 <div className="w-full max-w-3xl">
                     
                     <Link href="/#structure" className="inline-flex items-center text-sm font-medium text-[#4A6455] hover:text-[#1A4D2E] mb-6 transition-colors">
@@ -43,9 +43,11 @@ export default function MemberDetail({ member, settings }: Props) {
                                     )}
                                 </div>
                                 <div className="flex-grow pt-2">
-                                    <span className="inline-block text-[#D4A853] text-xs font-bold uppercase tracking-wider mb-2 border border-[#D4A853]/50 bg-[#D4A853]/10 px-3 py-1 rounded-sm">
-                                        {member.position}
-                                    </span>
+                                    {member.structures && member.structures.length > 0 && (
+                                        <span className="inline-block text-[#D4A853] text-xs font-bold uppercase tracking-wider mb-2 border border-[#D4A853]/50 bg-[#D4A853]/10 px-3 py-1 rounded-sm">
+                                            {member.structures[0].position}
+                                        </span>
+                                    )}
                                     <h1 className="text-3xl font-bold text-[#0A1F15] leading-tight mb-1">
                                         {member.name}
                                     </h1>
@@ -65,21 +67,39 @@ export default function MemberDetail({ member, settings }: Props) {
                                     <div className="space-y-4">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-full bg-[#F3F5F4] flex items-center justify-center text-[#4A6455]">
+                                                <Briefcase className="w-5 h-5" />
+                                            </div>
+                                            <div>
+                                                <p className="text-[11px] font-bold text-[#4A6455] uppercase tracking-wider">Riwayat Jabatan</p>
+                                                <div className="space-y-1 mt-1">
+                                                    {member.structures && member.structures.length > 0 ? member.structures.map((s: any) => (
+                                                        <p key={s.id} className="text-[#0A1F15] font-medium text-sm">
+                                                            {s.position} <span className="text-[#4A6455] font-normal">({s.period})</span>
+                                                        </p>
+                                                    )) : (
+                                                        <p className="text-[#0A1F15] font-medium text-sm">-</p>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-10 h-10 rounded-full bg-[#F3F5F4] flex items-center justify-center text-[#4A6455]">
                                                 <Calendar className="w-5 h-5" />
                                             </div>
                                             <div>
-                                                <p className="text-[11px] font-bold text-[#4A6455] uppercase tracking-wider">Periode Aktif</p>
-                                                <p className="text-[#0A1F15] font-medium">{member.period}</p>
+                                                <p className="text-[11px] font-bold text-[#4A6455] uppercase tracking-wider">Angkatan</p>
+                                                <p className="text-[#0A1F15] font-medium">{member.batch || '-'}</p>
                                             </div>
                                         </div>
                                         
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-full bg-[#F3F5F4] flex items-center justify-center text-[#4A6455]">
-                                                <div className={`w-3 h-3 rounded-full ${member.is_active ? 'bg-green-500' : 'bg-gray-400'}`}></div>
+                                                <div className={`w-3 h-3 rounded-full ${member.status === 'Aktif' ? 'bg-green-500' : 'bg-[#D4A853]'}`}></div>
                                             </div>
                                             <div>
                                                 <p className="text-[11px] font-bold text-[#4A6455] uppercase tracking-wider">Status</p>
-                                                <p className="text-[#0A1F15] font-medium">{member.is_active ? 'Aktif' : 'Tidak Aktif'}</p>
+                                                <p className="text-[#0A1F15] font-medium">{member.status}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -125,8 +145,8 @@ export default function MemberDetail({ member, settings }: Props) {
                                                 </div>
                                                 <div>
                                                     <p className="text-[11px] font-bold text-[#4A6455] uppercase tracking-wider">Instagram</p>
-                                                    <a href={member.instagram_url} target="_blank" rel="noopener noreferrer" className="text-[#0A1F15] font-medium hover:text-[#1A4D2E] transition-colors truncate block max-w-[200px]">
-                                                        {member.instagram_url.replace('https://instagram.com/', '@').replace('https://www.instagram.com/', '@')}
+                                                    <a href={`https://instagram.com/${member.instagram_url}`} target="_blank" rel="noopener noreferrer" className="text-[#0A1F15] font-medium hover:text-[#1A4D2E] transition-colors truncate block max-w-[200px]">
+                                                        @{member.instagram_url}
                                                     </a>
                                                 </div>
                                             </div>
@@ -139,8 +159,8 @@ export default function MemberDetail({ member, settings }: Props) {
                                                 </div>
                                                 <div>
                                                     <p className="text-[11px] font-bold text-[#4A6455] uppercase tracking-wider">LinkedIn</p>
-                                                    <a href={member.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-[#0A1F15] font-medium hover:text-[#1A4D2E] transition-colors truncate block max-w-[200px]">
-                                                        Profil LinkedIn
+                                                    <a href={`https://linkedin.com/in/${member.linkedin_url}`} target="_blank" rel="noopener noreferrer" className="text-[#0A1F15] font-medium hover:text-[#1A4D2E] transition-colors truncate block max-w-[200px]">
+                                                        {member.linkedin_url}
                                                     </a>
                                                 </div>
                                             </div>

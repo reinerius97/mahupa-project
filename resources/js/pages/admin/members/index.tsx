@@ -56,20 +56,18 @@ export default function MemberIndex({ members, divisions }: Props) {
                             <table className="w-full caption-bottom text-sm">
                                 <thead className="[&_tr]:border-b">
                                     <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Order</th>
                                         <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground w-[60px]">Photo</th>
                                         <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Name</th>
-                                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Position</th>
+                                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Batch</th>
                                         <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Division</th>
-                                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Period</th>
                                         <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Status</th>
+                                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Visible on Web</th>
                                         <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground text-right">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody className="[&_tr:last-child]:border-0">
                                     {members.map((member) => (
                                         <tr key={member.id} className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                                            <td className="p-4 align-middle text-muted-foreground">{member.sort_order}</td>
                                             <td className="p-4 align-middle">
                                                 <Avatar className="h-10 w-10 border">
                                                     <AvatarImage src={member.photo ? `/storage/${member.photo}` : undefined} alt={member.name} className="object-cover" />
@@ -79,16 +77,22 @@ export default function MemberIndex({ members, divisions }: Props) {
                                                 </Avatar>
                                             </td>
                                             <td className="p-4 align-middle font-medium">{member.name}</td>
-                                            <td className="p-4 align-middle">{member.position}</td>
+                                            <td className="p-4 align-middle">{member.batch || '-'}</td>
                                             <td className="p-4 align-middle">
-                                                {member.division ? member.division.name : <span className="text-muted-foreground italic">None (Leadership)</span>}
+                                                {member.division ? member.division.name : <span className="text-muted-foreground italic">-</span>}
                                             </td>
-                                            <td className="p-4 align-middle">{member.period}</td>
                                             <td className="p-4 align-middle">
-                                                {member.is_active ? (
-                                                    <Badge variant="default" className="bg-emerald-500 hover:bg-emerald-600 text-white">Active</Badge>
+                                                {member.status === 'Aktif' ? (
+                                                    <Badge variant="default" className="bg-emerald-500 hover:bg-emerald-600 text-white">Aktif</Badge>
                                                 ) : (
-                                                    <Badge variant="secondary">Inactive</Badge>
+                                                    <Badge variant="secondary">{member.status}</Badge>
+                                                )}
+                                            </td>
+                                            <td className="p-4 align-middle">
+                                                {member.is_visible ? (
+                                                    <Badge variant="default" className="bg-emerald-500 hover:bg-emerald-600 text-white">Yes</Badge>
+                                                ) : (
+                                                    <Badge variant="secondary">No</Badge>
                                                 )}
                                             </td>
                                             <td className="p-4 align-middle text-right">

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\DivisionController;
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\OrganizationMemberController;
+use App\Http\Controllers\Admin\OrganizationStructureController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\LandingPageController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // CMS Routes
     Route::resource('dashboard/divisions', DivisionController::class)->except(['show']);
     Route::resource('dashboard/members', OrganizationMemberController::class)->except(['show']);
+    
+    Route::resource('dashboard/structures', OrganizationStructureController::class)->except(['show', 'create', 'edit']);
+    Route::post('dashboard/structures/default-period', [OrganizationStructureController::class, 'setDefaultPeriod'])->name('structures.default-period');
+    
     Route::resource('dashboard/events', EventController::class)->except(['show']);
     Route::resource('dashboard/users', \App\Http\Controllers\Admin\UserController::class)->except(['show']);
     Route::resource('dashboard/activities', ActivityController::class)->except(['show']);

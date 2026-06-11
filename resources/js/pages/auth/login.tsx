@@ -48,7 +48,7 @@ export default function Login({ status, canResetPassword }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <div className="flex items-center">
+                                {/* <div className="flex items-center">
                                     <Label htmlFor="password">Password</Label>
                                     {canResetPassword && (
                                         <TextLink
@@ -59,7 +59,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                             Forgot your password?
                                         </TextLink>
                                     )}
-                                </div>
+                                </div> */}
                                 <PasswordInput
                                     id="password"
                                     name="password"

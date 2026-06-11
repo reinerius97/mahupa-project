@@ -23,8 +23,8 @@ export default function EventsSection({ events }: Props) {
             <div className="w-full max-w-5xl">
                 
                 <div className="mb-8 border-b border-[#e3e3e0] pb-4">
-                    <h2 className="text-2xl font-bold tracking-tight text-[#0A1F15] mb-1">Acara Mendatang</h2>
-                    <p className="text-[#4A6455] font-medium text-sm uppercase tracking-widest">Agenda ekspedisi dan pertemuan</p>
+                    <h2 className="text-2xl font-bold tracking-wide uppercase text-[#0A1F15] mb-1">Kegiatan</h2>
+                    <p className="text-[#4A6455] font-medium text-sm tracking-widest">Agenda ekspedisi, pertemuan dan kegiatan lainnya</p>
                 </div>
 
                 {events.length === 0 ? (
@@ -35,7 +35,7 @@ export default function EventsSection({ events }: Props) {
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {events.map((event) => (
-                            <Link href={`/events/${event.id}`} key={event.id} className="group flex flex-col bg-white rounded-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.12)] hover:shadow-[inset_0px_0px_0px_1px_rgba(26,77,46,0.5)] overflow-hidden cursor-pointer transition-all duration-300">
+                            <Link href={`/events/${event.id}`} key={event.id} className="group relative flex flex-col bg-white rounded-lg overflow-hidden cursor-pointer transition-all duration-300 after:absolute after:inset-0 after:rounded-lg after:pointer-events-none after:shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.12)] hover:after:shadow-[inset_0px_0px_0px_1px_rgba(26,77,46,0.5)] after:transition-shadow after:duration-300">
                                 
                                 {/* Image Area */}
                                 <div className="relative h-40 overflow-hidden bg-[#EFECE6] border-b border-[#e3e3e0]">

@@ -73,6 +73,7 @@ class ActivityController extends Controller
             'gallery.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'removed_images' => 'nullable|array',
             'removed_images.*' => 'integer|exists:activity_images,id',
+            'remove_image' => 'nullable|boolean',
         ]);
 
         if ($request->hasFile('image')) {
@@ -80,6 +81,11 @@ class ActivityController extends Controller
                 Storage::disk('public')->delete($activity->image);
             }
             $validated['image'] = $request->file('image')->store('activities', 'public');
+        } elseif ($request->boolean('remove_image')) {
+            if ($activity->image) {
+                Storage::disk('public')->delete($activity->image);
+            }
+            $validated['image'] = null;
         }
 
         $activity->update($validated);

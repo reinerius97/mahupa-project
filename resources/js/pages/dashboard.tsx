@@ -1,9 +1,19 @@
+import { useState, useEffect } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import { dashboard } from '@/routes';
 import { Users, User, Calendar, Image as ImageIcon, Settings } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function Dashboard() {
+    const [showDevNotesBanner, setShowDevNotesBanner] = useState(false);
+
+    useEffect(() => {
+        const hasRead = localStorage.getItem('hasReadDevNotes');
+        if (hasRead !== 'true') {
+            setShowDevNotesBanner(true);
+        }
+    }, []);
+
     const shortcuts = [
         {
             title: 'Divisi',
@@ -64,6 +74,32 @@ export default function Dashboard() {
                     <h1 className="text-3xl font-bold tracking-tight mb-2">Content Management System</h1>
                     <p className="text-muted-foreground">Pilih menu di bawah ini untuk mengelola konten website publik.</p>
                 </div>
+
+                {showDevNotesBanner && (
+                    <div className="my-2">
+                        <div className="rounded-lg border-2 border-amber-500/50 bg-amber-50 dark:bg-amber-500/10 p-5 shadow-sm">
+                            <div className="flex items-start gap-4">
+                                <div className="rounded-full bg-amber-100 dark:bg-amber-900/50 p-2 shrink-0">
+                                    <Settings className="h-6 w-6 text-amber-600 dark:text-amber-500" />
+                                </div>
+                                <div className="flex-1">
+                                    <h3 className="font-bold text-lg text-amber-900 dark:text-amber-500">Developer Notes (PENTING!)</h3>
+                                    <p className="text-sm text-amber-800 dark:text-amber-400 mt-1 mb-4 leading-relaxed max-w-3xl">
+                                        Mohon baca catatan pengembang terlebih dahulu sebelum menggunakan CMS ini. 
+                                        Catatan ini berisi panduan penting mengenai cara kerja sistem, batasan ukuran file, 
+                                        dan tips penggunaan agar website Anda tetap berjalan optimal.
+                                    </p>
+                                    <Link 
+                                        href="/dashboard/developer-notes" 
+                                        className="inline-flex h-9 items-center justify-center rounded-md bg-amber-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-amber-700 transition-colors"
+                                    >
+                                        Baca Catatan Pengembang Sekarang
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
 
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {shortcuts.map((item, index) => {

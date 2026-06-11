@@ -9,11 +9,11 @@ export default function Navbar({ settings }: Props) {
     const { auth } = usePage<SharedData>().props;
 
     const navLinks = [
-        { name: 'Tentang Kami', href: '#about' },
-        { name: 'Divisi', href: '#divisions' },
-        { name: 'Struktur', href: '#structure' },
-        { name: 'Acara', href: '#events' },
-        { name: 'Aktivitas', href: '#activities' },
+        { name: 'Tentang Kami', href: '/#about' },
+        { name: 'Divisi', href: '/#divisions' },
+        { name: 'Struktur', href: '/#structure' },
+        { name: 'Acara', href: '/#events' },
+        { name: 'Aktivitas', href: '/#activities' },
     ];
 
     return (

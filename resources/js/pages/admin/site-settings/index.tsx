@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
+import { Trash2 } from 'lucide-react';
 import type { SiteSetting } from '@/types';
 
 interface Props {
@@ -27,8 +28,7 @@ export default function SiteSettingIndex({ settings }: Props) {
         hero_title: getSetting('hero_title'),
         hero_tagline: getSetting('hero_tagline'),
         hero_image: null as File | null,
-        
-        current_period: getSetting('current_period'),
+        remove_hero_image: false,
         
         about_text: getSetting('about_text'),
         mission: getSetting('mission'),
@@ -51,7 +51,7 @@ export default function SiteSettingIndex({ settings }: Props) {
     };
 
     return (
-        <div className="flex flex-col gap-4 p-4 max-w-4xl mx-auto w-full">
+        <div className="flex flex-col gap-4 p-4">
             <Head title="Site Settings" />
             
             <div className="flex items-center justify-between">
@@ -65,26 +65,6 @@ export default function SiteSettingIndex({ settings }: Props) {
             </div>
 
             <form onSubmit={submit} className="space-y-6">
-                {/* General Settings */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Pengaturan Umum</CardTitle>
-                        <CardDescription>Pengaturan utama sistem.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="space-y-2">
-                            <Label htmlFor="current_period">Periode Organisasi Aktif</Label>
-                            <Input
-                                id="current_period"
-                                placeholder="Contoh: 2025/2026"
-                                value={data.current_period}
-                                onChange={(e) => setData('current_period', e.target.value)}
-                            />
-                            <p className="text-xs text-muted-foreground">Periode ini digunakan untuk menampilkan pengurus yang sedang menjabat di struktur organisasi.</p>
-                        </div>
-                    </CardContent>
-                </Card>
-
                 {/* Hero Section */}
                 <Card>
                     <CardHeader>
@@ -110,13 +90,22 @@ export default function SiteSettingIndex({ settings }: Props) {
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="hero_image">Hero Background Image</Label>
-                            {getSettingObj('hero_image')?.value && (
+                            {getSettingObj('hero_image')?.value && !data.remove_hero_image && (
                                 <div className="mb-2">
-                                    <img 
-                                        src={`/storage/${getSettingObj('hero_image')?.value}`} 
-                                        alt="Hero background" 
-                                        className="h-32 w-auto object-cover rounded-md border" 
-                                    />
+                                    <div className="relative inline-block group">
+                                        <img 
+                                            src={`/storage/${getSettingObj('hero_image')?.value}`} 
+                                            alt="Hero background" 
+                                            className="h-32 w-auto object-cover rounded-md border" 
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => setData('remove_hero_image', true)}
+                                            className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-md text-white"
+                                        >
+                                            <Trash2 className="h-6 w-6" />
+                                        </button>
+                                    </div>
                                 </div>
                             )}
                             <Input
@@ -211,37 +200,37 @@ export default function SiteSettingIndex({ settings }: Props) {
                 <Card>
                     <CardHeader>
                         <CardTitle>Social Media Links</CardTitle>
-                        <CardDescription>Leave empty to hide the icon.</CardDescription>
+                        <CardDescription>Masukkan username saja tanpa URL. Kosongkan untuk menyembunyikan ikon.</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="instagram_url">Instagram URL</Label>
+                            <Label htmlFor="instagram_url">Instagram Username</Label>
                             <Input
                                 id="instagram_url"
-                                type="url"
-                                placeholder="https://instagram.com/..."
+                                type="text"
+                                placeholder="Misal: mahupa_untar"
                                 value={data.instagram_url}
-                                onChange={(e) => setData('instagram_url', e.target.value)}
+                                onChange={(e) => setData('instagram_url', e.target.value.replace('https://instagram.com/', '').replace('https://www.instagram.com/', '').replace('@', ''))}
                             />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="youtube_url">YouTube URL</Label>
+                            <Label htmlFor="youtube_url">YouTube Username</Label>
                             <Input
                                 id="youtube_url"
-                                type="url"
-                                placeholder="https://youtube.com/..."
+                                type="text"
+                                placeholder="Misal: mahupachannel"
                                 value={data.youtube_url}
-                                onChange={(e) => setData('youtube_url', e.target.value)}
+                                onChange={(e) => setData('youtube_url', e.target.value.replace('https://youtube.com/', '').replace('https://www.youtube.com/', '').replace('@', ''))}
                             />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="tiktok_url">TikTok URL</Label>
+                            <Label htmlFor="tiktok_url">TikTok Username</Label>
                             <Input
                                 id="tiktok_url"
-                                type="url"
-                                placeholder="https://tiktok.com/..."
+                                type="text"
+                                placeholder="Misal: mahupa.official"
                                 value={data.tiktok_url}
-                                onChange={(e) => setData('tiktok_url', e.target.value)}
+                                onChange={(e) => setData('tiktok_url', e.target.value.replace('https://tiktok.com/', '').replace('https://www.tiktok.com/', '').replace('@', ''))}
                             />
                         </div>
                     </CardContent>

@@ -13,19 +13,21 @@ import type { Division, OrganizationMember, Event, Activity } from '@/types';
 interface Props {
     settings: Record<string, string | null>;
     divisions: Division[];
-    members: OrganizationMember[];
+    structures: any[];
     events: Event[];
     activities: Activity[];
     currentPeriod: string;
+    availablePeriods: string[];
 }
 
 export default function Home({
     settings,
     divisions,
-    members,
+    structures,
     events,
     activities,
     currentPeriod,
+    availablePeriods,
 }: Props) {
     useEffect(() => {
         document.documentElement.style.scrollBehavior = 'smooth';
@@ -44,7 +46,7 @@ export default function Home({
                 <HeroSection settings={settings} />
                 <AboutSection settings={settings} />
                 <DivisionsSection divisions={divisions} />
-                <StructureSection members={members} currentPeriod={currentPeriod} />
+                <StructureSection structures={structures} currentPeriod={currentPeriod} availablePeriods={availablePeriods} />
                 <EventsSection events={events} />
                 <ActivitiesSection activities={activities} />
             </main>

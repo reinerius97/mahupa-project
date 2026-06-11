@@ -52,7 +52,7 @@ class UserController extends Controller
 
     public function update(Request $request, User $user): RedirectResponse
     {
-        $validated = $request->validate([
+        $rules = [
             'name' => 'required|string|max:255',
             'email' => [
                 'required',
@@ -62,7 +62,20 @@ class UserController extends Controller
                 Rule::unique('users')->ignore($user->id),
             ],
             'password' => 'nullable|string|min:8|confirmed',
-        ]);
+        ];
+
+        if ($request->filled('password')) {
+            $rules['current_password'] = [
+                'required',
+                function ($attribute, $value, $fail) use ($user) {
+                    if (!Hash::check($value, $user->password)) {
+                        $fail('Password lama tidak sesuai.');
+                    }
+                },
+            ];
+        }
+
+        $validated = $request->validate($rules);
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
@@ -79,6 +92,11 @@ class UserController extends Controller
 
     public function destroy(Request $request, User $user): RedirectResponse
     {
+        if ($user->id === 1) {
+            Inertia::flash('toast', ['type' => 'error', 'message' => 'Akun admin utama (ID 1) tidak dapat dihapus.']);
+            return back();
+        }
+
         if ($request->user()->id === $user->id) {
             Inertia::flash('toast', ['type' => 'error', 'message' => 'You cannot delete your own account.']);
             return back();

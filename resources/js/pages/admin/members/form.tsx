@@ -1,6 +1,6 @@
 import { FormEvent } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -17,12 +17,12 @@ interface Props {
 export default function MemberForm({ member, divisions }: Props) {
     const { data, setData, post, processing, errors } = useForm({
         name: member?.name ?? '',
-        position: member?.position ?? '',
         division_id: member?.division_id ? String(member.division_id) : 'none',
+        batch: member?.batch ?? '',
         photo: null as File | null,
-        period: member?.period ?? `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`,
-        sort_order: member?.sort_order ?? 0,
-        is_active: member?.is_active ?? true,
+        remove_photo: false,
+        status: member?.status ?? 'Aktif',
+        is_visible: member?.is_visible ?? true,
         phone: member?.phone ?? '',
         email: member?.email ?? '',
         instagram_url: member?.instagram_url ?? '',
@@ -52,7 +52,7 @@ export default function MemberForm({ member, divisions }: Props) {
     };
 
     return (
-        <div className="flex flex-col gap-4 p-4 max-w-3xl mx-auto w-full">
+        <div className="flex flex-col gap-4 p-4">
             <Head title={member ? `Edit Member: ${member.name}` : "Create Member"} />
             
             <div className="flex items-center gap-4">
@@ -89,14 +89,14 @@ export default function MemberForm({ member, divisions }: Props) {
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="position">Position *</Label>
+                                <Label htmlFor="batch">Batch / Angkatan Mahupa</Label>
                                 <Input
-                                    id="position"
-                                    value={data.position}
-                                    onChange={(e) => setData('position', e.target.value)}
-                                    placeholder="e.g., Ketua Umum, Anggota"
+                                    id="batch"
+                                    value={data.batch}
+                                    onChange={(e) => setData('batch', e.target.value)}
+                                    placeholder="e.g., Mahupa 37"
                                 />
-                                {errors.position && <p className="text-sm text-destructive">{errors.position}</p>}
+                                {errors.batch && <p className="text-sm text-destructive">{errors.batch}</p>}
                             </div>
                         </div>
 
@@ -123,23 +123,38 @@ export default function MemberForm({ member, divisions }: Props) {
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="period">Period *</Label>
-                                <Input
-                                    id="period"
-                                    value={data.period}
-                                    onChange={(e) => setData('period', e.target.value)}
-                                    placeholder="e.g., 2025/2026"
-                                />
-                                {errors.period && <p className="text-sm text-destructive">{errors.period}</p>}
+                                <Label htmlFor="status">Status *</Label>
+                                <Select 
+                                    value={data.status} 
+                                    onValueChange={(val) => setData('status', val)}
+                                >
+                                    <SelectTrigger>
+                                        <SelectValue placeholder="Select a status" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="Aktif">Aktif</SelectItem>
+                                        <SelectItem value="Lulus">Lulus</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                {errors.status && <p className="text-sm text-destructive">{errors.status}</p>}
                             </div>
                         </div>
 
                         <div className="space-y-2">
                             <Label htmlFor="photo">Photo (optional)</Label>
-                            {member?.photo && (
+                            {member?.photo && !data.remove_photo && (
                                 <div className="mb-2">
                                     <p className="text-sm mb-2 text-muted-foreground">Current Photo:</p>
-                                    <img src={`/storage/${member.photo}`} alt={member.name} className="h-32 w-32 object-cover rounded-full border shadow-sm" />
+                                    <div className="relative inline-block group rounded-full overflow-hidden">
+                                        <img src={`/storage/${member.photo}`} alt={member.name} className="h-32 w-32 object-cover rounded-full border shadow-sm" />
+                                        <button
+                                            type="button"
+                                            onClick={() => setData('remove_photo', true)}
+                                            className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white"
+                                        >
+                                            <Trash2 className="h-6 w-6" />
+                                        </button>
+                                    </div>
                                 </div>
                             )}
                             <Input
@@ -152,20 +167,7 @@ export default function MemberForm({ member, divisions }: Props) {
                             {errors.photo && <p className="text-sm text-destructive">{errors.photo}</p>}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                                <Label htmlFor="sort_order">Sort Order *</Label>
-                                <Input
-                                    id="sort_order"
-                                    type="number"
-                                    min="0"
-                                    value={data.sort_order}
-                                    onChange={(e) => setData('sort_order', parseInt(e.target.value))}
-                                />
-                                <p className="text-xs text-muted-foreground">Lower numbers appear first in the org chart.</p>
-                                {errors.sort_order && <p className="text-sm text-destructive">{errors.sort_order}</p>}
-                            </div>
-                        </div>
+
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
@@ -193,25 +195,25 @@ export default function MemberForm({ member, divisions }: Props) {
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="instagram_url">Instagram URL</Label>
+                                <Label htmlFor="instagram_url">Instagram Username</Label>
                                 <Input
                                     id="instagram_url"
-                                    type="url"
+                                    type="text"
                                     value={data.instagram_url}
-                                    onChange={(e) => setData('instagram_url', e.target.value)}
-                                    placeholder="https://instagram.com/username"
+                                    onChange={(e) => setData('instagram_url', e.target.value.replace('https://instagram.com/', '').replace('https://www.instagram.com/', '').replace('@', ''))}
+                                    placeholder="username_ig"
                                 />
                                 {errors.instagram_url && <p className="text-sm text-destructive">{errors.instagram_url}</p>}
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="linkedin_url">LinkedIn URL</Label>
+                                <Label htmlFor="linkedin_url">LinkedIn Username / ID</Label>
                                 <Input
                                     id="linkedin_url"
-                                    type="url"
+                                    type="text"
                                     value={data.linkedin_url}
-                                    onChange={(e) => setData('linkedin_url', e.target.value)}
-                                    placeholder="https://linkedin.com/in/username"
+                                    onChange={(e) => setData('linkedin_url', e.target.value.replace('https://linkedin.com/in/', '').replace('https://www.linkedin.com/in/', '').replace(/\/$/, ''))}
+                                    placeholder="john-doe"
                                 />
                                 {errors.linkedin_url && <p className="text-sm text-destructive">{errors.linkedin_url}</p>}
                             </div>
@@ -219,14 +221,14 @@ export default function MemberForm({ member, divisions }: Props) {
 
                         <div className="flex items-center space-x-2 pt-2">
                             <Checkbox
-                                id="is_active"
-                                checked={data.is_active}
-                                onCheckedChange={(checked) => setData('is_active', checked as boolean)}
+                                id="is_visible"
+                                checked={data.is_visible}
+                                onCheckedChange={(checked) => setData('is_visible', checked as boolean)}
                             />
-                            <Label htmlFor="is_active" className="cursor-pointer">
-                                Active (visible on website)
+                            <Label htmlFor="is_visible" className="cursor-pointer">
+                                Visible on website
                             </Label>
-                            {errors.is_active && <p className="text-sm text-destructive">{errors.is_active}</p>}
+                            {errors.is_visible && <p className="text-sm text-destructive">{errors.is_visible}</p>}
                         </div>
 
                         <div className="flex justify-end pt-6">

@@ -25,7 +25,7 @@ export default function EventDetail({ event, settings }: Props) {
             
             <Navbar settings={settings} />
             
-            <main className="flex flex-col items-center w-full px-6 lg:px-8 flex-grow pt-6 pb-20">
+            <main className="flex flex-col items-center w-full px-6 lg:px-8 flex-grow pb-20">
                 <div className="w-full max-w-3xl">
                     
                     <Link href="/#events" className="inline-flex items-center text-sm font-medium text-[#4A6455] hover:text-[#1A4D2E] mb-6 transition-colors">

@@ -40,19 +40,19 @@ export default function Footer({ settings }: Props) {
                         </p>
                         <div className="flex gap-3">
                             {settings.instagram_url && (
-                                <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#e3e3e0] bg-white text-[#0A1F15] hover:border-[#1A4D2E] transition-colors shadow-sm">
+                                <a href={`https://instagram.com/${settings.instagram_url}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#e3e3e0] bg-white text-[#0A1F15] hover:border-[#1A4D2E] transition-colors shadow-sm">
                                     <Instagram size={14} />
                                     <span className="sr-only">Instagram</span>
                                 </a>
                             )}
                             {settings.youtube_url && (
-                                <a href={settings.youtube_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#e3e3e0] bg-white text-[#0A1F15] hover:border-[#1A4D2E] transition-colors shadow-sm">
+                                <a href={`https://youtube.com/@${settings.youtube_url}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#e3e3e0] bg-white text-[#0A1F15] hover:border-[#1A4D2E] transition-colors shadow-sm">
                                     <Youtube size={14} />
                                     <span className="sr-only">YouTube</span>
                                 </a>
                             )}
                             {settings.tiktok_url && (
-                                <a href={settings.tiktok_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#e3e3e0] bg-white text-[#0A1F15] hover:border-[#1A4D2E] transition-colors shadow-sm">
+                                <a href={`https://tiktok.com/@${settings.tiktok_url}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#e3e3e0] bg-white text-[#0A1F15] hover:border-[#1A4D2E] transition-colors shadow-sm">
                                     <TikTokIcon className="w-3.5 h-3.5" />
                                     <span className="sr-only">TikTok</span>
                                 </a>

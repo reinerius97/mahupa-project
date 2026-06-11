@@ -61,6 +61,7 @@ class DivisionController extends Controller
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'sort_order' => 'required|integer|min:0',
             'is_active' => 'boolean',
+            'remove_image' => 'nullable|boolean',
         ]);
 
         if ($request->hasFile('image')) {
@@ -68,6 +69,11 @@ class DivisionController extends Controller
                 Storage::disk('public')->delete($division->image);
             }
             $validated['image'] = $request->file('image')->store('divisions', 'public');
+        } elseif ($request->boolean('remove_image')) {
+            if ($division->image) {
+                Storage::disk('public')->delete($division->image);
+            }
+            $validated['image'] = null;
         }
 
         $division->update($validated);

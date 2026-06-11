@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
+import { Badge } from '@/components/ui/badge';
 import type { Activity } from '@/types';
 
 interface Props {
@@ -27,6 +28,7 @@ export default function ActivityForm({ activity }: Props) {
         description: activity?.description ?? '',
         activity_date: getFormattedDate(activity?.activity_date),
         image: null as File | null,
+        remove_image: false,
         gallery: [] as File[],
         is_published: activity?.is_published ?? true,
     });
@@ -60,6 +62,10 @@ export default function ActivityForm({ activity }: Props) {
             formData.append('image', data.image);
         }
         
+        if (data.remove_image) {
+            formData.append('remove_image', '1');
+        }
+        
         if (data.gallery.length > 0) {
             data.gallery.forEach((file, index) => {
                 formData.append(`gallery[${index}]`, file);
@@ -81,7 +87,7 @@ export default function ActivityForm({ activity }: Props) {
     };
 
     return (
-        <div className="flex flex-col gap-4 p-4 max-w-4xl mx-auto w-full">
+        <div className="flex flex-col gap-4 p-4">
             <Head title={activity ? `Edit Activity: ${activity.title}` : "Create Activity"} />
             
             <div className="flex items-center gap-4">
@@ -142,10 +148,19 @@ export default function ActivityForm({ activity }: Props) {
 
                             <div className="space-y-2">
                                 <Label htmlFor="image">Cover Image (optional)</Label>
-                                {activity?.image && (
+                                {activity?.image && !data.remove_image && (
                                     <div className="mb-2">
                                         <p className="text-xs mb-1 text-muted-foreground">Current:</p>
-                                        <img src={`/storage/${activity.image}`} alt={activity.title} className="h-16 w-32 object-cover rounded-md border" />
+                                        <div className="relative inline-block group">
+                                            <img src={`/storage/${activity.image}`} alt={activity.title} className="h-16 w-32 object-cover rounded-md border" />
+                                            <button
+                                                type="button"
+                                                onClick={() => setData('remove_image', true)}
+                                                className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-md text-white"
+                                            >
+                                                <Trash2 className="h-5 w-5" />
+                                            </button>
+                                        </div>
                                     </div>
                                 )}
                                 <Input

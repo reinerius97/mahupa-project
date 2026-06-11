@@ -16,8 +16,8 @@ export default function ActivitiesSection({ activities }: Props) {
             <div className="w-full max-w-5xl">
                 
                 <div className="mb-8 border-b border-[#e3e3e0] pb-4">
-                    <h2 className="text-2xl font-bold tracking-tight text-[#0A1F15] mb-1">Aktivitas Terbaru</h2>
-                    <p className="text-[#4A6455] font-medium text-sm uppercase tracking-widest">Galeri ekspedisi dan konservasi</p>
+                    <h2 className="text-2xl font-bold uppercase tracking-normal text-[#0A1F15] mb-1">Aktivitas Terbaru</h2>
+                    <p className="text-[#4A6455] font-medium text-sm tracking-widest">Galeri ekspedisi, perjalanan dan kegiatan lainnya</p>
                 </div>
 
                 {activities.length === 0 ? (
@@ -31,7 +31,7 @@ export default function ActivitiesSection({ activities }: Props) {
                             <Link 
                                 href={`/activities/${activity.id}`}
                                 key={activity.id} 
-                                className="group flex flex-col bg-white rounded-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.12)] hover:shadow-[inset_0px_0px_0px_1px_rgba(26,77,46,0.5)] transition-all duration-300 overflow-hidden cursor-pointer"
+                                className="group relative flex flex-col bg-white rounded-lg transition-all duration-300 overflow-hidden cursor-pointer after:absolute after:inset-0 after:rounded-lg after:pointer-events-none after:shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.12)] hover:after:shadow-[inset_0px_0px_0px_1px_rgba(26,77,46,0.5)] after:transition-shadow after:duration-300"
                             >
                                 <div className="relative h-48 w-full border-b border-[#e3e3e0] bg-[#EFECE6]">
                                     {activity.image ? (

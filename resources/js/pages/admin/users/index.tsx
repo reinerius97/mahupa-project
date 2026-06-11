@@ -73,20 +73,22 @@ export default function UsersIndex({ users }: Props) {
                                                             <span className="sr-only">Edit</span>
                                                         </Link>
                                                     </Button>
-                                                    <Button 
-                                                        variant="destructive" 
-                                                        size="icon" 
-                                                        className="h-8 w-8"
-                                                        onClick={() => {
-                                                            if (window.confirm(`Apakah Anda yakin ingin menghapus ${user.name}?`)) {
-                                                                setUserToDelete(user);
-                                                                router.delete(`/dashboard/users/${user.id}`);
-                                                            }
-                                                        }}
-                                                    >
-                                                        <Trash2 className="h-4 w-4" />
-                                                        <span className="sr-only">Hapus</span>
-                                                    </Button>
+                                                    {user.id !== 1 && (
+                                                        <Button 
+                                                            variant="destructive" 
+                                                            size="icon" 
+                                                            className="h-8 w-8"
+                                                            onClick={() => {
+                                                                if (window.confirm(`Apakah Anda yakin ingin menghapus ${user.name}?`)) {
+                                                                    setUserToDelete(user);
+                                                                    router.delete(`/dashboard/users/${user.id}`);
+                                                                }
+                                                            }}
+                                                        >
+                                                            <Trash2 className="h-4 w-4" />
+                                                            <span className="sr-only">Hapus</span>
+                                                        </Button>
+                                                    )}
                                                 </div>
                                             </td>
                                         </tr>

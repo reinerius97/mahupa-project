@@ -1,6 +1,6 @@
 import { FormEvent } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -18,6 +18,7 @@ export default function DivisionForm({ division }: Props) {
         description: division?.description ?? '',
         icon: division?.icon ?? '',
         image: null as File | null,
+        remove_image: false,
         sort_order: division?.sort_order ?? 0,
         is_active: division?.is_active ?? true,
         _method: division ? 'PUT' : undefined,
@@ -33,7 +34,7 @@ export default function DivisionForm({ division }: Props) {
     };
 
     return (
-        <div className="flex flex-col gap-4 p-4 max-w-3xl mx-auto w-full">
+        <div className="flex flex-col gap-4 p-4">
             <Head title={division ? `Edit Division: ${division.name}` : "Create Division"} />
             
             <div className="flex items-center gap-4">
@@ -94,10 +95,19 @@ export default function DivisionForm({ division }: Props) {
 
                         <div className="space-y-2">
                             <Label htmlFor="image">Image (optional)</Label>
-                            {division?.image && (
+                            {division?.image && !data.remove_image && (
                                 <div className="mb-2">
                                     <p className="text-sm mb-2 text-muted-foreground">Current Image:</p>
-                                    <img src={`/storage/${division.image}`} alt={division.name} className="h-32 w-auto object-cover rounded-md border" />
+                                    <div className="relative inline-block group">
+                                        <img src={`/storage/${division.image}`} alt={division.name} className="h-32 w-auto object-cover rounded-md border" />
+                                        <button
+                                            type="button"
+                                            onClick={() => setData('remove_image', true)}
+                                            className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-md text-white"
+                                        >
+                                            <Trash2 className="h-6 w-6" />
+                                        </button>
+                                    </div>
                                 </div>
                             )}
                             <Input
